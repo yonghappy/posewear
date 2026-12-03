@@ -78,7 +78,9 @@ jobs:
         env:
           POSEWEAR_ASSET_HOST: https://posewear-assets-8ia.pages.dev
           POSEWEAR_SITE: https://posewear.sotaku.com
-        run: python3 build.py
+        # 扩展库档案（expression/charadb/dynasty/scene/light/prop/furn）在维护者本地，
+        # 仓库内没有：先用 --allow-partial 上 4 个核心库 + 深度库，补齐档案后去掉此开关
+        run: python3 build.py --allow-partial
 
       - name: File counts
         run: |
